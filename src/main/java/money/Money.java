@@ -9,22 +9,25 @@ public final class Money {
             throw new IllegalArgumentException("bad amount");
         }
         String value = text.trim();
-        if (!value.matches("-?\\d+(\\.\\d+)?")) {
+        if (!value.matches("\\d+(\\.\\d{1,2})?")) {
             throw new IllegalArgumentException("bad amount");
-        }
-        boolean negative = value.startsWith("-");
-        if (negative) {
-            value = value.substring(1);
         }
         String[] parts = value.split("\\.");
         long dollars = Long.parseLong(parts[0]);
-        long cents = 0;
+        long fraction = 0;
         if (parts.length == 2) {
-            cents = Long.parseLong(parts[1]);
+            String digits = parts[1];
+            if (digits.length() == 1) {
+                digits = digits + "0";
+            }
+            fraction = Long.parseLong(digits);
         }
-        long total = dollars * 100 + cents;
-        if (negative) {
-            total = -total;
+        if (dollars > 100000000L) {
+            throw new IllegalArgumentException("bad amount");
+        }
+        long total = dollars * 100 + fraction;
+        if (total <= 0) {
+            throw new IllegalArgumentException("bad amount");
         }
         return total;
     }
