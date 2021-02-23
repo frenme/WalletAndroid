@@ -1,5 +1,8 @@
 package money;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+
 public final class Money {
     private Money() {
     }
@@ -45,6 +48,28 @@ public final class Money {
         if (text == null || !text.matches("\\d{4}-\\d{2}-\\d{2}")) {
             throw new IllegalArgumentException("bad date");
         }
+        SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+        format.setLenient(false);
+        try {
+            format.parse(text);
+        } catch (ParseException ex) {
+            throw new IllegalArgumentException("bad date");
+        }
         return text;
+    }
+
+    public static String parseMonth(String text) {
+        if (text == null || !text.matches("\\d{4}-\\d{2}")) {
+            throw new IllegalArgumentException("bad month");
+        }
+        parseDate(text + "-01");
+        return text;
+    }
+
+    public static String parseKind(String text) {
+        if ("in".equals(text) || "out".equals(text)) {
+            return text;
+        }
+        throw new IllegalArgumentException("bad kind");
     }
 }
