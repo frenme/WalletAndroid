@@ -113,9 +113,6 @@ public final class Ledger implements AutoCloseable {
 
     public Report report(String month) throws SQLException {
         List<Transaction> rows = filter(month, null);
-        if (rows.isEmpty()) {
-            throw new IllegalArgumentException("empty month");
-        }
         return build(rows);
     }
 
