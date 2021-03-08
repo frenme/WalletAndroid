@@ -50,6 +50,10 @@ public class LedgerTest {
             assertEquals(1250L, report.outCents);
             assertEquals(8750L, report.balance());
             assertEquals(Long.valueOf(1250L), report.outByCategory.get("food"));
+            Report empty = ledger.report("2020-01");
+            assertEquals(0L, empty.inCents);
+            assertEquals(0L, empty.outCents);
+            assertEquals(0L, empty.balance());
         } finally {
             ledger.close();
             file.delete();
