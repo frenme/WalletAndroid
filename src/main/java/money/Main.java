@@ -44,6 +44,16 @@ public final class Main {
         } else if ("report".equals(args[0])) {
             String month = args.length > 1 ? args[1] : null;
             printReport(ledger.report(month));
+        } else if ("delete".equals(args[0])) {
+            if (args.length < 2) {
+                throw new IllegalArgumentException("usage: delete <id>");
+            }
+            ledger.delete(Long.parseLong(args[1]));
+            System.out.println("deleted " + args[1]);
+        } else if ("top".equals(args[0])) {
+            String month = args.length > 1 ? args[1] : null;
+            String category = ledger.largestExpense(month);
+            System.out.println(category.length() == 0 ? "none" : category);
         } else {
             throw new IllegalArgumentException("unknown command");
         }
@@ -51,7 +61,7 @@ public final class Main {
 
     private static void menu(Ledger ledger) throws SQLException {
         Scanner scanner = new Scanner(System.in, "UTF-8");
-        System.out.println("1 add  2 list  3 filter  4 report  5 quit");
+        System.out.println("1 add  2 list  3 filter  4 report  5 quit  6 delete  7 top");
         while (scanner.hasNextLine()) {
             String choice = scanner.nextLine().trim();
             if ("5".equals(choice) || "quit".equals(choice)) {
@@ -81,10 +91,19 @@ public final class Main {
                 System.out.println("month or blank");
                 String month = scanner.nextLine().trim();
                 printReport(ledger.report(month.length() == 0 ? null : month));
+            } else if ("6".equals(choice)) {
+                System.out.println("id");
+                ledger.delete(Long.parseLong(scanner.nextLine().trim()));
+                System.out.println("deleted");
+            } else if ("7".equals(choice)) {
+                System.out.println("month or blank");
+                String month = scanner.nextLine().trim();
+                String category = ledger.largestExpense(month.length() == 0 ? null : month);
+                System.out.println(category.length() == 0 ? "none" : category);
             } else {
                 System.out.println("error: unknown command");
             }
-            System.out.println("1 add  2 list  3 filter  4 report  5 quit");
+            System.out.println("1 add  2 list  3 filter  4 report  5 quit  6 delete  7 top");
         }
     }
 

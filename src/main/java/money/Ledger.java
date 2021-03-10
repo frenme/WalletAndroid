@@ -136,6 +136,32 @@ public final class Ledger implements AutoCloseable {
         return new Report(inCents, outCents, byCategory);
     }
 
+    public void delete(long id) throws SQLException {
+        PreparedStatement statement = connection.prepareStatement("DELETE FROM transactions WHERE id = ?");
+        try {
+            statement.setLong(1, id);
+            if (statement.executeUpdate() == 0) {
+                throw new IllegalArgumentException("missing row");
+            }
+        } finally {
+            statement.close();
+        }
+    }
+
+    public String largestExpense(String month) throws SQLException {
+        Report report = report(month);
+        String best = "";
+        long max = -1L;
+        for (String category : report.outByCategory.keySet()) {
+            long value = report.outByCategory.get(category).longValue();
+            if (value > max) {
+                max = value;
+                best = category;
+            }
+        }
+        return best;
+    }
+
     public void close() throws SQLException {
         connection.close();
     }
