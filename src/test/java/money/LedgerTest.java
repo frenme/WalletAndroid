@@ -54,6 +54,15 @@ public class LedgerTest {
             assertEquals(0L, empty.inCents);
             assertEquals(0L, empty.outCents);
             assertEquals(0L, empty.balance());
+            assertEquals("food", ledger.largestExpense("2021-02"));
+            ledger.delete(february.get(1).id);
+            assertEquals(1, ledger.filter("2021-02", null).size());
+            try {
+                ledger.delete(9999L);
+                fail("missing");
+            } catch (IllegalArgumentException ex) {
+                assertEquals("missing row", ex.getMessage());
+            }
         } finally {
             ledger.close();
             file.delete();
