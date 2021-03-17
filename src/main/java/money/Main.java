@@ -48,7 +48,13 @@ public final class Main {
             if (args.length < 2) {
                 throw new IllegalArgumentException("usage: delete <id>");
             }
-            ledger.delete(Long.parseLong(args[1]));
+            long id;
+            try {
+                id = Long.parseLong(args[1]);
+            } catch (NumberFormatException ex) {
+                throw new IllegalArgumentException("missing row");
+            }
+            ledger.delete(id);
             System.out.println("deleted " + args[1]);
         } else if ("top".equals(args[0])) {
             String month = args.length > 1 ? args[1] : null;
